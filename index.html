@@ -5,111 +5,251 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Resume Analyzer</title>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f4f7fc;
-  color:#18243a;
+* {
+  box-sizing: border-box;
 }
-header{
-  background:#fff;
-  padding:20px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #e5eaf2;
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #252044;
+  background: linear-gradient(135deg, #e8ddff, #d9edff, #ffe0f0);
+  min-height: 100vh;
 }
-.logo{font-size:22px;font-weight:bold;color:#2457d6}
-.logo span{color:#18243a}
-header small{color:#64748b}
-.hero{
-  text-align:center;
-  padding:48px 16px 28px;
+
+header {
+  background: linear-gradient(100deg, #6336d9, #2879e8, #e34eaa);
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  box-shadow: 0 5px 20px #6742c744;
 }
-.hero h1{font-size:34px;margin:0 0 12px}
-.hero p{color:#64748b;line-height:1.6}
-.container{max-width:1050px;margin:0 auto;padding:20px}
-.panel{
-  background:white;
-  padding:25px;
-  border-radius:16px;
-  box-shadow:0 5px 22px rgba(20,40,80,.06);
-  margin-bottom:22px;
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: white;
 }
-.inputs{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:22px;
+
+.logo span {
+  color: #ffe17a;
 }
-label{display:block;font-weight:bold;margin-bottom:10px}
-textarea{
-  width:100%;
-  min-height:230px;
-  resize:vertical;
-  padding:15px;
-  border:1px solid #d8e0ed;
-  border-radius:10px;
-  font:14px Arial;
-  outline:none;
-  line-height:1.6;
+
+header small {
+  color: white;
+  font-size: 14px;
 }
-textarea:focus{border-color:#3568e8}
-button{
-  border:0;
-  border-radius:9px;
-  padding:13px 22px;
-  background:#285bd7;
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
+
+.hero {
+  text-align: center;
+  padding: 55px 16px 35px;
 }
-button:hover{background:#1948bd}
-.actions{text-align:center;margin-top:22px}
-.secondary{background:#eaf0ff;color:#2457d6}
-.result{display:none}
-.score-area{
-  display:flex;
-  align-items:center;
-  gap:25px;
-  flex-wrap:wrap;
+
+.hero h1 {
+  font-size: 38px;
+  margin: 0 0 14px;
+  background: linear-gradient(90deg, #6935d4, #167bdc, #df429e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.score{
-  width:125px;height:125px;border-radius:50%;
-  border:10px solid #dce7ff;
-  display:flex;align-items:center;justify-content:center;
-  color:#2457d6;font-size:27px;font-weight:bold;
+
+.hero p {
+  color: #625b80;
+  line-height: 1.7;
+  font-size: 16px;
 }
-.result-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
+
+.container {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 20px;
 }
-.result-card{
-  background:#f8faff;
-  border:1px solid #e7edf7;
-  padding:20px;
-  border-radius:12px;
+
+.panel {
+  background: rgba(255,255,255,0.94);
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px #5741a522;
+  margin-bottom: 24px;
+  border: 1px solid #ffffff;
 }
-.result-card h3{margin-top:0}
-.skill{
-  display:inline-block;
-  background:#e8efff;
-  color:#2457d6;
-  padding:7px 11px;
-  border-radius:20px;
-  margin:5px;
-  font-size:13px;
+
+.inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
 }
-.missing{background:#fff0ed;color:#c34b35}
-.tip{padding:10px 0;border-bottom:1px solid #e8edf5;line-height:1.5}
-footer{text-align:center;color:#8792a5;padding:25px;font-size:13px}
-@media(max-width:700px){
-  .inputs,.result-grid{grid-template-columns:1fr}
-  .hero h1{font-size:27px}
-  header{padding:18px 5%}
-  .container{padding:14px}
-  .panel{padding:18px}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #5732bd;
+  font-size: 16px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 230px;
+  resize: vertical;
+  padding: 16px;
+  border: 2px solid #ddd4ff;
+  border-radius: 13px;
+  font: 14px Arial;
+  outline: none;
+  line-height: 1.7;
+  background: #fbfaff;
+  transition: 0.3s;
+}
+
+textarea:focus {
+  border-color: #8050e8;
+  box-shadow: 0 0 12px #8050e833;
+  background: white;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 25px;
+  background: linear-gradient(100deg, #6739d4, #287ce5);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #593bd044;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #593bd055;
+}
+
+.actions {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.secondary {
+  background: linear-gradient(100deg, #ff8baf, #e34eaa);
+  color: white;
+  margin-left: 8px;
+}
+
+.result {
+  display: none;
+}
+
+.score-area {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.score {
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  border: 10px solid #b9f0d3;
+  background: linear-gradient(135deg, #e0fff0, #dceaff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #168b60;
+  font-size: 29px;
+  font-weight: bold;
+  box-shadow: 0 5px 20px #20a87822;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.result-card {
+  background: linear-gradient(135deg, #ffffff, #f1eaff);
+  border: 1px solid #e3d8ff;
+  padding: 23px;
+  border-radius: 17px;
+  box-shadow: 0 7px 20px #6042a51a;
+}
+
+.result-card h3 {
+  margin-top: 0;
+  color: #6037c5;
+}
+
+.skill {
+  display: inline-block;
+  background: #d9f8e8;
+  color: #087b4b;
+  padding: 8px 13px;
+  border-radius: 20px;
+  margin: 5px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.missing {
+  background: #ffe0eb;
+  color: #c52c68;
+}
+
+#tips {
+  color: #51476c;
+}
+
+.tip {
+  padding: 12px;
+  margin: 9px 0;
+  border-radius: 10px;
+  background: #f0eaff;
+  border-left: 4px solid #8853df;
+  line-height: 1.6;
+}
+
+#example {
+  background: #e8f3ff;
+  padding: 15px;
+  border-radius: 12px;
+  line-height: 1.7;
+  color: #315c9b;
+}
+
+footer {
+  text-align: center;
+  color: #655b83;
+  padding: 28px;
+  font-size: 13px;
+}
+
+@media(max-width:700px) {
+  .inputs,
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  header {
+    padding: 18px 5%;
+  }
+
+  .container {
+    padding: 14px;
+  }
+
+  .panel {
+    padding: 19px;
+  }
 }
 </style>
 </head>
