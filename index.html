@@ -4,207 +4,444 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Resume Analyzer</title>
+<title>AI Resume Analyzer | Smart Career Tools</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
+:root {
+  --purple: #6845d8;
+  --purple-dark: #4d2bb5;
+  --blue: #3478ef;
+  --light-purple: #f2efff;
+  --text: #20213b;
+  --muted: #73758b;
+  --border: #e8e7f2;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #e8ddff, #e0f0ff);
-  color: #29213b;
-  padding: 20px;
+  font-family: 'Inter', Arial, sans-serif;
+  color: var(--text);
+  background: #f8f9ff;
+  line-height: 1.6;
 }
 
-.container {
-  max-width: 1050px;
-  margin: auto;
+button, textarea, input {
+  font-family: inherit;
 }
 
-header {
+.navbar {
+  background: rgba(255,255,255,.94);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--purple);
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #56566d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: var(--purple);
+}
+
+.nav-button {
+  text-decoration: none;
+  color: white !important;
+  background: linear-gradient(90deg,var(--purple),var(--blue));
+  padding: 10px 18px;
+  border-radius: 9px;
+}
+
+.hero {
+  padding: 90px 20px 75px;
   text-align: center;
-  padding: 30px 15px;
+  background:
+    radial-gradient(circle at 15% 20%, #e7ddff 0, transparent 35%),
+    radial-gradient(circle at 85% 20%, #dceaff 0, transparent 35%),
+    linear-gradient(135deg,#fbfaff,#f1f5ff);
 }
 
-header h1 {
-  color: #6037c5;
-  font-size: 34px;
-  margin-bottom: 10px;
+.tag {
+  display: inline-block;
+  background: #ece7ff;
+  color: var(--purple-dark);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 22px;
 }
 
-header p {
-  color: #655b78;
+.hero h1 {
+  font-size: clamp(34px,5vw,58px);
+  font-weight: 800;
+  line-height: 1.15;
+  max-width: 850px;
+  margin: auto;
+  letter-spacing: -2px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg,#7143d9,#3478ef);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 22px auto;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.primary-button {
+  display: inline-block;
+  background: linear-gradient(90deg,var(--purple),var(--blue));
+  color: white;
+  border: none;
+  border-radius: 11px;
+  padding: 15px 25px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 7px 20px #6845d833;
+  transition: .2s;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px #6845d844;
+}
+
+.features {
+  max-width: 1000px;
+  margin: -15px auto 55px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.feature-card {
+  background: white;
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 6px 20px #29215b08;
+}
+
+.feature-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.feature-card h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.workspace {
+  max-width: 1000px;
+  margin: 0 auto 60px;
+  padding: 0 20px;
+  scroll-margin-top: 90px;
 }
 
 .panel {
   background: white;
-  padding: 25px;
+  border: 1px solid var(--border);
+  padding: 28px;
   margin: 20px 0;
   border-radius: 18px;
-  box-shadow: 0 5px 20px #6042a522;
+  box-shadow: 0 8px 30px #30305b09;
 }
 
-h2 {
-  color: #6037c5;
-  margin-bottom: 18px;
+.panel h2 {
+  font-size: 21px;
+  margin-bottom: 17px;
 }
 
 label {
   display: block;
-  font-weight: bold;
-  margin: 15px 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 17px 0 8px;
 }
 
 textarea {
   width: 100%;
-  min-height: 180px;
+  min-height: 170px;
   padding: 15px;
-  border: 2px solid #ded2f5;
-  border-radius: 12px;
-  font-size: 15px;
+  border: 1px solid #deddeb;
+  border-radius: 11px;
+  font-size: 14px;
   resize: vertical;
   outline: none;
+  background: #fcfcff;
+  color: var(--text);
+  transition: .2s;
 }
 
 textarea:focus {
-  border-color: #7447d5;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px #6845d817;
 }
 
-input[type="file"] {
-  margin: 12px 0;
-  max-width: 100%;
-}
-
-button {
-  background: linear-gradient(90deg, #6739d4, #a34edc);
-  color: white;
-  border: none;
-  padding: 13px 22px;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: bold;
+input[type=file] {
+  width: 100%;
+  padding: 15px;
+  border: 1px dashed #b7a7ed;
+  background: #f8f6ff;
+  border-radius: 11px;
   cursor: pointer;
-  margin: 10px 8px 5px 0;
 }
 
-button:hover {
-  opacity: 0.88;
+.status {
+  font-size: 13px;
+  color: var(--purple);
+  margin-top: 8px;
 }
 
-.secondary {
-  background: #287ce5;
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.secondary-button {
+  background: #eef1ff;
+  color: var(--purple-dark);
+  border: 1px solid #e0dcfa;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .result {
   display: none;
-}
-
-.dashboard-title {
-  color: #6037c5;
-  margin-bottom: 20px;
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 20px;
+  scroll-margin-top: 90px;
 }
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin: 20px 0;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
 }
 
 .dashboard-card {
-  background: linear-gradient(135deg, #ffffff, #eee7ff);
-  padding: 22px;
+  padding: 23px;
   border-radius: 16px;
-  box-shadow: 0 5px 18px #6042a522;
-  border: 1px solid #e3d8ff;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg,#fff,#f5f2ff);
+}
+
+.dashboard-card:nth-child(2) {
+  background: linear-gradient(145deg,#fff,#eef5ff);
+}
+
+.dashboard-card:nth-child(3) {
+  background: linear-gradient(145deg,#fff,#f4f0ff);
 }
 
 .dashboard-card h3 {
-  color: #6b42c8;
-  font-size: 15px;
+  font-size: 14px;
+  color: #666780;
 }
 
 .dashboard-number {
-  font-size: 30px;
-  font-weight: bold;
-  color: #287ce5;
+  font-size: 35px;
+  font-weight: 800;
   margin: 12px 0;
+  background: linear-gradient(90deg,var(--purple),var(--blue));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.dashboard-card p {
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .progress-track {
   width: 100%;
-  height: 13px;
-  background: #e5ddf5;
-  border-radius: 20px;
+  height: 12px;
+  background: #e9e7f3;
+  border-radius: 30px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #6739d4, #e34eaa);
-  border-radius: 20px;
-  transition: width .5s ease;
+  border-radius: 30px;
+  background: linear-gradient(90deg,var(--purple),var(--blue));
+  transition: width .7s ease;
 }
 
 .skill-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 12px 0 22px;
+  gap: 9px;
+  margin-top: 12px;
 }
 
 .skill {
-  padding: 9px 13px;
-  border-radius: 20px;
-  font-size: 14px;
+  padding: 8px 13px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .matched {
-  background: #d9f8e7;
-  color: #167545;
+  background: #e2f8eb;
+  color: #147346;
 }
 
 .missing {
-  background: #ffe1e5;
-  color: #b52c42;
+  background: #fff0f2;
+  color: #b32e48;
 }
 
 .tip {
-  background: #f1ebff;
-  padding: 13px;
-  border-radius: 10px;
+  padding: 14px;
   margin: 10px 0;
-  line-height: 1.5;
+  background: #f4f1ff;
+  border-left: 4px solid var(--purple);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.example-box {
+  padding: 17px;
+  background: #f3f7ff;
+  border-radius: 10px;
+  font-size: 14px;
 }
 
 footer {
+  background: #191934;
+  color: white;
+  padding: 35px 20px;
   text-align: center;
-  padding: 25px;
-  color: #655b78;
+  margin-top: 70px;
 }
 
-@media(max-width: 700px) {
-  body {
-    padding: 10px;
+footer p {
+  color: #c8c8dd;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+@media(max-width:700px) {
+  .navbar {
+    padding: 14px 5%;
   }
 
-  header h1 {
-    font-size: 27px;
+  .nav-links {
+    gap: 12px;
   }
 
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .nav-button {
+    padding: 8px 10px;
+  }
+
+  .hero {
+    padding: 65px 18px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .features,
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
 
   .panel {
-    padding: 18px;
+    padding: 20px;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
+  }
+}
+
+@media(max-width:420px) {
+  .nav-links a:not(.nav-button) {
+    display: none;
   }
 }
 </style>
@@ -212,36 +449,88 @@ footer {
 
 <body>
 
-<div class="container">
+<nav class="navbar">
+  <div class="logo">✦ Resume<span>AI</span></div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#analyzer" class="nav-button">Analyze Resume</a>
+  </div>
+</nav>
 
-<header>
-  <h1>🚀 AI Resume Analyzer</h1>
-  <p>Analyze your resume and improve your job readiness</p>
+<header class="hero" id="home">
+  <div class="tag">✦ SMART CAREER TOOL</div>
+
+  <h1>
+    Build a Stronger Resume with
+    <span class="gradient-text">AI Resume Analyzer</span>
+  </h1>
+
+  <p>
+    Analyze your resume, discover missing skills and understand
+    how well your profile matches your dream job.
+  </p>
+
+  <a href="#analyzer" class="primary-button">Start Resume Analysis →</a>
 </header>
 
-<div class="panel">
-  <h2>📄 Upload Your Resume</h2>
+<section class="features" id="features">
+  <div class="feature-card">
+    <div class="feature-icon">📊</div>
+    <h3>Resume Match Score</h3>
+    <p>Understand your job match percentage.</p>
+  </div>
 
-  <label for="pdfFile">Upload Resume PDF</label>
-  <input type="file" id="pdfFile" accept=".pdf">
+  <div class="feature-card">
+    <div class="feature-icon">🎯</div>
+    <h3>Skill Gap Analysis</h3>
+    <p>Identify skills that need improvement.</p>
+  </div>
 
-  <p id="uploadStatus"></p>
+  <div class="feature-card">
+    <div class="feature-icon">💡</div>
+    <h3>Smart Suggestions</h3>
+    <p>Get useful resume improvement tips.</p>
+  </div>
+</section>
 
-  <label for="resume">Resume Text</label>
-  <textarea id="resume" placeholder="Paste your resume text here..."></textarea>
+<main class="workspace" id="analyzer">
 
-  <label for="jobDescription">Job Description</label>
-  <textarea id="jobDescription" placeholder="Paste the job description here..."></textarea>
+  <div class="section-heading">
+    <h2>Analyze Your Resume</h2>
+    <p>Upload your resume and enter your target job description.</p>
+  </div>
 
-  <button onclick="analyzeResume()">Analyze Resume</button>
-  <button class="secondary" onclick="clearAll()">Clear All</button>
-</div>
+  <div class="panel">
+    <h2>📄 Resume Upload</h2>
+
+    <label for="pdfFile">Upload Resume PDF</label>
+    <input type="file" id="pdfFile" accept=".pdf">
+
+    <p class="status" id="uploadStatus"></p>
+
+    <label for="resume">Resume Text</label>
+    <textarea id="resume" placeholder="Paste your resume text here..."></textarea>
+
+    <label for="jobDescription">Job Description</label>
+    <textarea id="jobDescription" placeholder="Paste the job description here..."></textarea>
+
+    <div class="button-row">
+      <button class="primary-button" onclick="analyzeResume()">Analyze My Resume →</button>
+      <button class="secondary-button" onclick="clearAll()">Clear All</button>
+    </div>
+  </div>
+
+</main>
 
 <section class="result" id="result">
 
-  <div class="panel">
-    <h2 class="dashboard-title">🚀 Advanced Resume Dashboard</h2>
+  <div class="section-heading">
+    <h2>Your Resume Dashboard</h2>
+    <p>Here is your resume analysis summary.</p>
+  </div>
 
+  <div class="panel">
     <div class="dashboard-grid">
 
       <div class="dashboard-card">
@@ -268,8 +557,8 @@ footer {
   </div>
 
   <div class="panel">
-    <h2>📊 Resume Analysis Result</h2>
-    <h3>Match Percentage: <span id="score">0%</span></h3>
+    <h2>📈 Resume Match Result</h2>
+    <h3 id="score">0%</h3>
     <div class="progress-track" style="margin-top:12px">
       <div class="progress-fill" id="mainProgress"></div>
     </div>
@@ -279,28 +568,31 @@ footer {
     <h2>✅ Matched Skills</h2>
     <div class="skill-list" id="matchedSkills"></div>
 
-    <h2>❌ Missing Skills</h2>
+    <h2 style="margin-top:28px">❌ Missing Skills</h2>
     <div class="skill-list" id="missingSkills"></div>
   </div>
 
   <div class="panel">
-    <h2>💡 Improvement Tips</h2>
+    <h2>💡 Resume Improvement Tips</h2>
     <div id="tips"></div>
   </div>
 
   <div class="panel">
     <h2>📝 Example Resume Improvement</h2>
-    <div id="example"></div>
-    <button onclick="downloadReport()">Download Analysis Report</button>
+    <div class="example-box" id="example"></div>
+
+    <div class="button-row">
+      <button class="primary-button" onclick="downloadReport()">Download Analysis Report ↓</button>
+    </div>
   </div>
 
 </section>
 
 <footer>
-  <p>AI Resume Analyzer | Resume Improvement Tool</p>
+  <h3>✦ ResumeAI</h3>
+  <p>Smart Resume Analysis for a Better Career.</p>
+  <p>© 2026 AI Resume Analyzer</p>
 </footer>
-
-</div>
 
 <script>
 if (window.pdfjsLib) {
@@ -336,6 +628,7 @@ document.getElementById("pdfFile").addEventListener("change", async function(eve
       "Reading PDF...";
 
     const buffer = await file.arrayBuffer();
+
     const pdf = await pdfjsLib.getDocument({
       data: new Uint8Array(buffer)
     }).promise;
@@ -360,13 +653,23 @@ document.getElementById("pdfFile").addEventListener("change", async function(eve
     document.getElementById("resume").value = extractedText;
 
     document.getElementById("uploadStatus").textContent =
-      "PDF uploaded and text extracted successfully!";
+      "PDF uploaded successfully!";
 
   } catch (error) {
     document.getElementById("uploadStatus").textContent =
       "Unable to read PDF. Please try another file.";
   }
 });
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
 
 function analyzeResume() {
   const resume = document.getElementById("resume").value.toLowerCase();
@@ -380,18 +683,16 @@ function analyzeResume() {
   const relevantSkills = skills.filter(skill => job.includes(skill));
 
   if (relevantSkills.length === 0) {
-    alert("No supported skills found in the Job Description. Please add skills such as Python, SQL, Excel or Power BI.");
+    alert("No supported skills found in the Job Description. Add skills such as Python, SQL, Excel or Power BI.");
     return;
   }
 
   const matched = relevantSkills.filter(skill => resume.includes(skill));
   const missing = relevantSkills.filter(skill => !resume.includes(skill));
 
-  const total = matched.length + missing.length;
-
-  const percentage = total === 0
-    ? 0
-    : Math.round((matched.length / total) * 100);
+  const percentage = Math.round(
+    (matched.length / relevantSkills.length) * 100
+  );
 
   document.getElementById("dashboardScore").textContent =
     percentage + "%";
@@ -428,19 +729,19 @@ function analyzeResume() {
   let tips = "";
 
   if (missing.length > 0) {
-    tips += `<div class="tip">Learn and practice these missing skills: ${missing.map(escapeHTML).join(", ")}.</div>`;
+    tips += `<div class="tip">🎯 Improve these skills: ${missing.map(escapeHTML).join(", ")}.</div>`;
   }
 
-  tips += `<div class="tip">Add measurable achievements and project results to your resume.</div>`;
-  tips += `<div class="tip">Use clear headings and simple formatting to make your resume easy to read.</div>`;
-  tips += `<div class="tip">Customize your resume for each job description.</div>`;
+  tips += `<div class="tip">💡 Add measurable achievements to your resume.</div>`;
+  tips += `<div class="tip">📌 Include relevant academic and personal projects.</div>`;
+  tips += `<div class="tip">✨ Customize your resume for every job application.</div>`;
 
   if (percentage >= 80) {
-    tips += `<div class="tip">Excellent match! Review your resume carefully before applying.</div>`;
+    tips += `<div class="tip">🌟 Excellent match! Review your resume before applying.</div>`;
   } else if (percentage >= 50) {
-    tips += `<div class="tip">Good progress! Improve the missing skills to increase your match score.</div>`;
+    tips += `<div class="tip">👍 Good progress! Improve your missing skills.</div>`;
   } else {
-    tips += `<div class="tip">Focus on building the important skills listed in the job description.</div>`;
+    tips += `<div class="tip">📚 Focus on building the important skills in the job description.</div>`;
   }
 
   document.getElementById("tips").innerHTML = tips;
@@ -449,7 +750,7 @@ function analyzeResume() {
     matched.length
       ? "Example: Demonstrated knowledge of " +
         matched.join(", ") +
-        " through academic projects, training and practical experience. Add only statements that accurately describe your experience."
+        " through academic projects, training and practical experience. Include only statements that accurately describe your experience."
       : "Add relevant skills and genuine project experience to your resume.";
 
   latestReport =
@@ -467,16 +768,6 @@ function analyzeResume() {
   document.getElementById("result").scrollIntoView({
     behavior: "smooth"
   });
-}
-
-function escapeHTML(value) {
-  return value.replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[character]);
 }
 
 function downloadReport() {
