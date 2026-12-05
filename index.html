@@ -1,9 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Resume Analyzer</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 <style>
 * {
   box-sizing: border-box;
@@ -30,26 +34,19 @@ header {
 .logo {
   font-size: 25px;
   font-weight: bold;
-  color: white;
 }
 
 .logo span {
   color: #ffe17a;
 }
 
-header small {
-  color: white;
-  font-size: 14px;
-}
-
 .hero {
   text-align: center;
-  padding: 55px 16px 35px;
+  padding: 45px 16px 30px;
 }
 
 .hero h1 {
-  font-size: 38px;
-  margin: 0 0 14px;
+  font-size: 36px;
   background: linear-gradient(90deg, #6935d4, #167bdc, #df429e);
   -webkit-background-clip: text;
   background-clip: text;
@@ -59,22 +56,20 @@ header small {
 .hero p {
   color: #625b80;
   line-height: 1.7;
-  font-size: 16px;
 }
 
 .container {
   max-width: 1050px;
-  margin: 0 auto;
+  margin: auto;
   padding: 20px;
 }
 
 .panel {
-  background: rgba(255,255,255,0.94);
-  padding: 28px;
+  background: rgba(255,255,255,.95);
+  padding: 27px;
   border-radius: 20px;
   box-shadow: 0 10px 35px #5741a522;
   margin-bottom: 24px;
-  border: 1px solid #ffffff;
 }
 
 .inputs {
@@ -88,56 +83,69 @@ label {
   font-weight: bold;
   margin-bottom: 12px;
   color: #5732bd;
-  font-size: 16px;
 }
 
 textarea {
   width: 100%;
   min-height: 230px;
   resize: vertical;
-  padding: 16px;
+  padding: 15px;
   border: 2px solid #ddd4ff;
   border-radius: 13px;
   font: 14px Arial;
   outline: none;
   line-height: 1.7;
   background: #fbfaff;
-  transition: 0.3s;
 }
 
 textarea:focus {
   border-color: #8050e8;
   box-shadow: 0 0 12px #8050e833;
-  background: white;
+}
+
+.upload-box {
+  background: #f0eaff;
+  border: 2px dashed #9873e9;
+  border-radius: 13px;
+  padding: 17px;
+  margin-bottom: 20px;
+}
+
+input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  color: #5732bd;
+}
+
+#uploadStatus {
+  font-size: 13px;
+  color: #5732bd;
+  margin-bottom: 0;
 }
 
 button {
   border: 0;
   border-radius: 12px;
-  padding: 14px 25px;
+  padding: 14px 24px;
   background: linear-gradient(100deg, #6739d4, #287ce5);
   color: white;
   font-weight: bold;
-  font-size: 14px;
   cursor: pointer;
   box-shadow: 0 5px 15px #593bd044;
-  transition: 0.3s;
+  margin: 5px;
 }
 
 button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px #593bd055;
+  opacity: .88;
 }
 
 .actions {
   text-align: center;
-  margin-top: 25px;
+  margin-top: 22px;
 }
 
 .secondary {
   background: linear-gradient(100deg, #ff8baf, #e34eaa);
-  color: white;
-  margin-left: 8px;
 }
 
 .result {
@@ -147,13 +155,13 @@ button:hover {
 .score-area {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 25px;
   flex-wrap: wrap;
 }
 
 .score {
-  width: 135px;
-  height: 135px;
+  width: 130px;
+  height: 130px;
   border-radius: 50%;
   border: 10px solid #b9f0d3;
   background: linear-gradient(135deg, #e0fff0, #dceaff);
@@ -163,25 +171,24 @@ button:hover {
   color: #168b60;
   font-size: 29px;
   font-weight: bold;
-  box-shadow: 0 5px 20px #20a87822;
 }
 
 .result-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
+  margin-bottom: 24px;
 }
 
 .result-card {
-  background: linear-gradient(135deg, #ffffff, #f1eaff);
+  background: linear-gradient(135deg, #fff, #f1eaff);
   border: 1px solid #e3d8ff;
-  padding: 23px;
+  padding: 22px;
   border-radius: 17px;
   box-shadow: 0 7px 20px #6042a51a;
 }
 
 .result-card h3 {
-  margin-top: 0;
   color: #6037c5;
 }
 
@@ -199,10 +206,6 @@ button:hover {
 .missing {
   background: #ffe0eb;
   color: #c52c68;
-}
-
-#tips {
-  color: #51476c;
 }
 
 .tip {
@@ -253,6 +256,7 @@ footer {
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -261,163 +265,306 @@ footer {
 </header>
 
 <section class="hero">
-  <h1>Analyze Your Resume</h1>
-  <p>Compare your resume with a job description and discover skills to improve.</p>
+  <h1>AI Resume Analyzer</h1>
+  <p>Upload your resume and discover how well it matches your dream job.</p>
 </section>
 
 <main class="container">
+
   <section class="panel">
+
+    <div class="upload-box">
+      <label for="pdfUpload">📄 Upload Your Resume (PDF)</label>
+      <input type="file" id="pdfUpload" accept=".pdf,application/pdf">
+      <p id="uploadStatus">Choose a text-based PDF file.</p>
+    </div>
+
     <div class="inputs">
+
       <div>
         <label for="resume">Your Resume</label>
-        <textarea id="resume" placeholder="Paste your resume text here..."></textarea>
+        <textarea id="resume" placeholder="Upload a PDF or paste your resume text here..."></textarea>
       </div>
+
       <div>
         <label for="job">Job Description</label>
         <textarea id="job" placeholder="Paste the job description here..."></textarea>
       </div>
+
     </div>
+
     <div class="actions">
       <button onclick="analyzeResume()">Analyze Resume</button>
       <button class="secondary" onclick="clearAll()">Clear</button>
     </div>
+
   </section>
 
   <section class="result" id="result">
+
     <div class="panel">
-      <h2>Analysis Overview</h2>
+      <h2>📊 Analysis Overview</h2>
+
       <div class="score-area">
         <div class="score" id="score">0%</div>
+
         <div>
-          <h3 id="scoreTitle">Your Match Score</h3>
+          <h3>Resume Match Score</h3>
           <p id="scoreMessage">Your analysis results will appear here.</p>
         </div>
       </div>
     </div>
 
     <div class="result-grid">
+
       <div class="result-card">
-        <h3>Matched Skills</h3>
-        <div id="matched"></div>
+        <h3>✅ Matched Skills</h3>
+        <div id="matchedSkills"></div>
       </div>
+
       <div class="result-card">
-        <h3>Missing Skills</h3>
-        <div id="missing"></div>
+        <h3>❌ Missing Skills</h3>
+        <div id="missingSkills"></div>
       </div>
+
     </div>
 
     <div class="panel">
-      <h3>Improvement Suggestions</h3>
+      <h2>💡 Improvement Suggestions</h2>
       <div id="tips"></div>
     </div>
 
     <div class="panel">
-      <h3>Example Resume Wording</h3>
+      <h2>📝 Example Resume Wording</h2>
       <p id="example"></p>
-      <button onclick="downloadReport()">Download Analysis Report</button>
     </div>
+
+    <div class="actions">
+      <button onclick="downloadReport()">Download Report</button>
+    </div>
+
   </section>
+
 </main>
 
-<footer>AI Resume Analyzer · Built with HTML, CSS and JavaScript</footer>
+<footer>
+  AI Resume Analyzer | Built to support your career journey
+</footer>
 
 <script>
-const skills=[
-"python","java","javascript","html","css","sql","mysql",
-"react","git","github","machine learning","data structures",
-"communication","problem solving","teamwork","flask",
-"django","c++","c programming","leadership","excel",
-"power bi","tableau","statistics","data analysis"
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+let latestReport = "";
+
+const skills = [
+  "python",
+  "sql",
+  "excel",
+  "power bi",
+  "tableau",
+  "machine learning",
+  "data analysis",
+  "data visualization",
+  "statistics",
+  "communication",
+  "leadership",
+  "javascript",
+  "html",
+  "css",
+  "java",
+  "c++",
+  "project management",
+  "problem solving",
+  "teamwork",
+  "aws",
+  "azure",
+  "pandas",
+  "numpy"
 ];
 
-let latestReport="";
+// PDF Upload
+document.getElementById("pdfUpload").addEventListener("change", async function(event) {
 
-function analyzeResume(){
-  const resume=document.getElementById("resume").value.trim();
-  const job=document.getElementById("job").value.trim();
+  const file = event.target.files[0];
+  const status = document.getElementById("uploadStatus");
 
-  if(!resume||!job){
-    alert("Please enter both your resume and job description.");
+  if (!file) return;
+
+  if (file.type !== "application/pdf") {
+    status.textContent = "Please select a PDF file.";
     return;
   }
 
-  const resumeText=resume.toLowerCase();
-  const jobText=job.toLowerCase();
+  status.textContent = "Reading your PDF...";
 
-  const required=skills.filter(skill=>jobText.includes(skill));
-  const matched=required.filter(skill=>resumeText.includes(skill));
-  const missing=required.filter(skill=>!resumeText.includes(skill));
+  try {
 
-  const score=required.length
-    ?Math.round((matched.length/required.length)*100)
-    :0;
+    const data = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({data}).promise;
 
-  document.getElementById("score").textContent=score+"%";
-  document.getElementById("scoreTitle").textContent=
-    score>=75?"Strong Match":score>=45?"Moderate Match":"Needs Improvement";
+    let extractedText = "";
 
-  document.getElementById("scoreMessage").textContent=
-    "You matched "+matched.length+" out of "+required.length+
-    " identified job skills.";
+    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
 
-  document.getElementById("matched").innerHTML=
+      const page = await pdf.getPage(pageNum);
+      const content = await page.getTextContent();
+
+      extractedText += content.items
+        .map(item => item.str)
+        .join(" ") + "\n";
+
+    }
+
+    if (!extractedText.trim()) {
+      status.textContent = "No readable text found in this PDF.";
+      return;
+    }
+
+    document.getElementById("resume").value = extractedText;
+
+    status.textContent = "PDF uploaded successfully!";
+
+  } catch (error) {
+
+    status.textContent = "Unable to read this PDF. Try another file.";
+    console.error(error);
+
+  }
+
+});
+
+// Resume Analysis
+function analyzeResume() {
+
+  const resume = document.getElementById("resume").value.toLowerCase();
+  const job = document.getElementById("job").value.toLowerCase();
+
+  if (!resume.trim() || !job.trim()) {
+    alert("Please enter your resume and job description.");
+    return;
+  }
+
+  const matched = skills.filter(skill =>
+    resume.includes(skill) && job.includes(skill)
+  );
+
+  const missing = skills.filter(skill =>
+    job.includes(skill) && !resume.includes(skill)
+  );
+
+  const total = matched.length + missing.length;
+
+  const percentage = total === 0
+    ? 0
+    : Math.round((matched.length / total) * 100);
+
+  document.getElementById("score").textContent =
+    percentage + "%";
+
+  let message = "Keep improving your resume!";
+
+  if (percentage >= 75) {
+    message = "Excellent match! Your resume aligns well with the job.";
+  } else if (percentage >= 50) {
+    message = "Good start! Add relevant skills to improve your match.";
+  } else {
+    message = "Your resume needs improvement for this job.";
+  }
+
+  document.getElementById("scoreMessage").textContent = message;
+
+  document.getElementById("matchedSkills").innerHTML =
     matched.length
-    ?matched.map(s=>'<span class="skill">'+s+'</span>').join("")
-    :"No matching skills found.";
+      ? matched.map(s => `<span class="skill">${s}</span>`).join("")
+      : "No matching skills found.";
 
-  document.getElementById("missing").innerHTML=
+  document.getElementById("missingSkills").innerHTML =
     missing.length
-    ?missing.map(s=>'<span class="skill missing">'+s+'</span>').join("")
-    :"No missing skills from the identified list.";
+      ? missing.map(s => `<span class="skill missing">${s}</span>`).join("")
+      : "No missing skills found.";
 
-  const suggestions=[];
-  if(missing.length)
-    suggestions.push("Consider learning or highlighting relevant skills: "+missing.join(", ")+".");
-  if(!resumeText.includes("project"))
-    suggestions.push("Add relevant project experience with clear descriptions.");
-  if(!resumeText.includes("experience"))
-    suggestions.push("Include your internship, work experience or practical experience if available.");
-  suggestions.push("Use measurable achievements wherever possible.");
-  suggestions.push("Customize your resume for each job application.");
+  const tips = [];
 
-  document.getElementById("tips").innerHTML=
-    suggestions.map(t=>'<div class="tip">• '+t+'</div>').join("");
+  if (missing.length) {
+    tips.push("Consider adding relevant missing skills if you genuinely have those skills.");
+  }
 
-  document.getElementById("example").textContent=
+  if (percentage < 50) {
+    tips.push("Customize your resume to better reflect the job requirements.");
+  }
+
+  tips.push("Use clear action words to describe your achievements.");
+  tips.push("Include measurable results wherever possible.");
+  tips.push("Keep your resume easy to read and well organized.");
+
+  document.getElementById("tips").innerHTML =
+    tips.map(t => `<div class="tip">${t}</div>`).join("");
+
+  document.getElementById("example").textContent =
     matched.length
-    ?"Example: Applied "+matched.join(", ")+
-     " in academic or practical projects. Add specific details and results that accurately reflect your experience."
-    :"Example: Describe a relevant project, the tools you used, and the result you achieved.";
+      ? "Example: Applied " + matched.join(", ") +
+        " skills to complete projects and support business objectives. Edit this example to reflect your real experience."
+      : "Example: Describe your relevant projects, tools, responsibilities and measurable achievements.";
 
-  latestReport=
-    "RESUME ANALYSIS REPORT\n"+
-    "Match Score: "+score+"%\n"+
-    "Matched Skills: "+(matched.join(", ")||"None")+"\n"+
-    "Missing Skills: "+(missing.join(", ")||"None")+"\n"+
-    "Suggestions:\n"+suggestions.map(t=>"- "+t).join("\n")+
-    "\n\nNote: This is a basic keyword-based analysis, not an AI model evaluation.";
+  latestReport =
+    "RESUME ANALYSIS REPORT\n\n" +
+    "Match Score: " + percentage + "%\n\n" +
+    "Matched Skills: " + (matched.join(", ") || "None") + "\n\n" +
+    "Missing Skills: " + (missing.join(", ") || "None") + "\n\n" +
+    "Suggestions:\n" + tips.join("\n");
 
-  document.getElementById("result").style.display="block";
-  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("result").scrollIntoView({
+    behavior: "smooth"
+  });
+
 }
 
-function downloadReport(){
-  if(!latestReport)return;
-  const blob=new Blob([latestReport],{type:"text/plain"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="resume-analysis-report.txt";
-  a.click();
+// Download Report
+function downloadReport() {
+
+  if (!latestReport) {
+    alert("Please analyze your resume first.");
+    return;
+  }
+
+  const blob = new Blob(
+    [latestReport],
+    {type: "text/plain"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "resume-analysis-report.txt";
+  link.click();
+
   URL.revokeObjectURL(url);
+
 }
 
-function clearAll(){
-  document.getElementById("resume").value="";
-  document.getElementById("job").value="";
-  document.getElementById("result").style.display="none";
-  latestReport="";
+// Clear
+function clearAll() {
+
+  document.getElementById("resume").value = "";
+  document.getElementById("job").value = "";
+  document.getElementById("pdfUpload").value = "";
+
+  document.getElementById("uploadStatus").textContent =
+    "Choose a text-based PDF file.";
+
+  document.getElementById("result").style.display = "none";
+  document.getElementById("score").textContent = "0%";
+
+  latestReport = "";
+
 }
+
 </script>
+
 </body>
 </html>
